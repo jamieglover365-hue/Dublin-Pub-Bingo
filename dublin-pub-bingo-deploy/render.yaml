@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: dublin-pub-bingo
+    env: node
+    plan: free
+    buildCommand: ""
+    startCommand: "node server.js"
+    envVars:
+      - key: ADMIN_PASSWORD
+        value: Westies1

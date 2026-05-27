@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#174b31">
+    <title>Dublin Pub Bingo</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="entry-screen" id="entry-screen" aria-labelledby="entry-title">
+        <div class="entry-card">
+          <h1 id="entry-title">Dublin Pub Bingo</h1>
+
+          <form class="entry-form" id="player-entry-form">
+            <label for="entry-player-name">Player name</label>
+            <div class="join-row">
+              <input id="entry-player-name" name="entry-player-name" type="text" autocomplete="nickname" maxlength="24" placeholder="Enter your name">
+              <button class="primary-button" type="submit">Enter Game</button>
+            </div>
+          </form>
+
+          <form class="entry-form admin-entry" id="admin-entry-form">
+            <label for="entry-admin-password">Admin password</label>
+            <div class="join-row">
+              <input id="entry-admin-password" name="entry-admin-password" type="password" autocomplete="current-password" placeholder="Password">
+              <button class="primary-button" type="submit">Admin Login</button>
+            </div>
+          </form>
+
+          <p class="entry-message" id="entry-message"></p>
+          <a class="qr-shortcut" href="qr.html">Show QR code</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="start.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "Dublin Pub Bingo",
+  "short_name": "Pub Bingo",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#174b31",
+  "theme_color": "#174b31",
+  "icons": []
+}

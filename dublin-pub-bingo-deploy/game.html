@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#174b31">
+    <title>Dublin Pub Bingo Game</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="game-title">
+        <div class="poster-wrap">
+          <img src="assets/dublin-pub-bingo.jpeg" alt="Dublin Pub Bingo poster" class="poster">
+        </div>
+        <div class="hero-copy">
+            <h1 id="game-title">Dublin Pub Bingo</h1>
+          <p>You know the rules.</p>
+        </div>
+      </section>
+
+      <section class="game-panel" id="game-panel" aria-label="Bingo board">
+        <form class="join-panel" id="join-form">
+          <label for="player-name">Player name</label>
+          <div class="join-row">
+            <input id="player-name" name="player-name" type="text" autocomplete="nickname" maxlength="24" placeholder="Enter your name">
+            <button class="primary-button" type="submit">Join</button>
+          </div>
+          <p id="join-message">Join the game to appear on the group leaderboard.</p>
+        </form>
+
+        <div class="player-chip" id="player-chip" hidden>
+          <span>Playing as</span>
+          <strong id="current-player-name"></strong>
+          <button class="text-button" id="change-player-button" type="button">Change</button>
+        </div>
+
+        <div class="status-bar">
+          <div>
+            <span class="status-label">Marked</span>
+            <strong id="marked-count">0/20</strong>
+          </div>
+          <button class="icon-button" id="reset-button" type="button" aria-label="Reset board">
+            <span aria-hidden="true">↻</span>
+          </button>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <span id="progress-fill"></span>
+        </div>
+
+        <div class="board" id="board"></div>
+      </section>
+
+      <section class="leaderboard-panel" aria-labelledby="leaderboard-title">
+        <div class="section-heading">
+          <div>
+            <p class="kicker dark">Group game</p>
+            <h2 id="leaderboard-title">Leaderboard</h2>
+          </div>
+          <span id="connection-status">Connecting...</span>
+        </div>
+        <ol class="leaderboard-list" id="leaderboard-list"></ol>
+        <button class="admin-toggle" id="admin-toggle" type="button">Admin</button>
+      </section>
+
+      <section class="admin-panel" id="admin-panel" aria-labelledby="admin-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="kicker dark">Host controls</p>
+            <h2 id="admin-title">Admin</h2>
+          </div>
+          <button class="text-button" id="admin-close" type="button">Close</button>
+        </div>
+
+        <form class="admin-login" id="admin-login">
+          <label for="admin-password">Admin password</label>
+          <div class="join-row">
+            <input id="admin-password" name="admin-password" type="password" autocomplete="current-password" placeholder="Password">
+            <button class="primary-button" type="submit">Unlock</button>
+          </div>
+          <p id="admin-message">Unlock to edit names, marked squares, and remove players.</p>
+        </form>
+
+        <div class="admin-tools" id="admin-tools" hidden>
+          <div class="admin-actions">
+            <button class="primary-button" id="admin-refresh" type="button">Refresh</button>
+          </div>
+          <div class="admin-player-list" id="admin-player-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="completion-overlay" id="completion-overlay" aria-live="polite" hidden>
+      <div class="completion-card">
+        <span class="completion-clover" aria-hidden="true">🍀</span>
+        <strong>Sláinte!</strong>
+      </div>
+    </div>
+
+    <template id="square-template">
+      <button class="square" type="button">
+        <span class="square-number"></span>
+        <img class="square-image" alt="">
+        <span class="square-title"></span>
+      </button>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
